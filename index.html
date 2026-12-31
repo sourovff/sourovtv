@@ -1,0 +1,1282 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="SoURoV TV — বাংলাদেশ, বাংলা ও সারা বিশ্বের লাইভ টিভি channel এক জায়গায়। Free live TV streaming by SoURoV RaY.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='14' width='56' height='38' rx='8' fill='%230a0a14' stroke='%2300f2ff' stroke-width='4'/%3E%3Cpath d='M26 24l16 9-16 9z' fill='%23ff007f'/%3E%3C/svg%3E">
+<title>SoURoV TV — Live Streaming</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
+<style>
+  :root{
+    --bg:#07070f; --bg2:#0d0d1c; --card:#10101f; --card2:#16162a;
+    --text:#f2f4ff; --muted:#9aa3c0; --line:rgba(0,242,255,.18);
+    --cyan:#00f2ff; --pink:#ff007f; --purple:#b300ff; --green:#00ff9d;
+    --logo-bg:#f4f6ff; --shadow:0 14px 34px rgba(0,0,0,.45);
+    --player-bg:#000;
+  }
+  body.light{
+    --bg:#eef0f8; --bg2:#e2e6f5; --card:#ffffff; --card2:#f4f6ff;
+    --text:#16162e; --muted:#5a6285; --line:rgba(20,30,90,.16);
+    --logo-bg:#ffffff; --shadow:0 12px 28px rgba(30,40,110,.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0; overflow-wrap:anywhere}
+  html{scroll-behavior:smooth}
+  body{
+    background:
+      radial-gradient(900px 420px at 85% -80px, rgba(255,0,127,.14), transparent 60%),
+      radial-gradient(900px 460px at -10% 0, rgba(0,242,255,.12), transparent 60%),
+      linear-gradient(160deg, var(--bg), var(--bg2));
+    color:var(--text);
+    font-family:'Hind Siliguri','Rajdhani',system-ui,sans-serif;
+    min-height:100vh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  button,input{font:inherit; color:inherit}
+  button{cursor:pointer}
+  a{color:inherit}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 14px}
+
+  /* ---------- header ---------- */
+  header{padding:16px 0 10px}
+  .head-row{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+  .brand{display:flex; align-items:center; gap:12px; text-decoration:none; min-width:0; flex:1}
+  .brand-mark{width:52px; height:52px; flex:none; border-radius:15px; display:grid; place-items:center;
+    background:linear-gradient(135deg, rgba(0,242,255,.16), rgba(255,0,127,.16));
+    border:1.5px solid var(--cyan); box-shadow:0 0 18px rgba(0,242,255,.28)}
+  .brand-name{white-space:nowrap; font-family:'Orbitron',sans-serif; font-weight:900; font-size:clamp(22px,5.4vw,34px); letter-spacing:.5px; line-height:1.05;
+    background:linear-gradient(45deg,var(--cyan),var(--pink),var(--purple));
+    -webkit-background-clip:text; background-clip:text; color:transparent}
+  .brand-sub{white-space:nowrap; font-family:'Rajdhani',sans-serif; font-weight:600; letter-spacing:3.5px; font-size:12px; color:var(--muted); text-transform:uppercase}
+  .head-actions{display:flex; gap:8px; align-items:center; flex:none}
+  .hbtn{min-height:42px; min-width:42px; padding:8px 13px; border-radius:12px; border:1px solid var(--line);
+    background:var(--card); font-weight:600; font-size:14px; display:inline-flex; align-items:center; gap:7px; text-decoration:none}
+  .hbtn:hover{border-color:var(--cyan)}
+  .hbtn svg{width:19px; height:19px; flex:none}
+  .hbtn.tg{background:linear-gradient(45deg,#229ed9,#1b7fb8); color:#fff; border-color:transparent}
+
+  /* ---------- notice ---------- */
+  .notice{margin:8px 0 14px; border:1px solid rgba(255,0,127,.4); border-radius:14px; overflow:hidden;
+    background:linear-gradient(90deg, rgba(255,0,127,.13), rgba(0,242,255,.10)); display:flex; align-items:stretch}
+  .notice-tag{flex:none; display:flex; align-items:center; padding:8px 12px; font-weight:700; font-size:13px;
+    background:linear-gradient(45deg,var(--pink),var(--purple)); color:#fff}
+  .notice-track{overflow:hidden; display:flex; align-items:center; flex:1; min-width:0}
+  .notice-text{white-space:nowrap; padding-left:14px; font-size:14.5px; animation:slide 42s linear infinite}
+  .notice:hover .notice-text{animation-play-state:paused}
+  @keyframes slide{from{transform:translateX(0)} to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){
+    .notice-text{animation:none; white-space:normal; padding:8px 14px}
+    html{scroll-behavior:auto}
+  }
+
+  /* ---------- welcome ---------- */
+  .welcome{position:relative; border:1px solid var(--line); border-radius:18px; padding:16px 44px 16px 18px;
+    background:var(--card); box-shadow:var(--shadow); margin-bottom:16px}
+  .welcome .official{display:inline-block; font-family:'Rajdhani',sans-serif; font-weight:700; letter-spacing:2px; font-size:11.5px;
+    color:#000; background:linear-gradient(45deg,var(--cyan),var(--green)); border-radius:99px; padding:3px 11px; text-transform:uppercase}
+  .welcome h1{font-size:clamp(20px,4.6vw,27px); margin:8px 0 4px; line-height:1.25}
+  .welcome p{color:var(--muted); font-size:15.5px; line-height:1.55; max-width:720px}
+  .welcome .join{display:inline-flex; align-items:center; gap:9px; margin-top:12px; min-height:46px; padding:10px 22px;
+    border-radius:99px; text-decoration:none; font-weight:700; font-size:16px; color:#fff;
+    background:linear-gradient(45deg,#229ed9,#1b7fb8); box-shadow:0 8px 22px rgba(34,158,217,.35)}
+  .welcome .join svg{width:20px; height:20px}
+  .welcome-close{position:absolute; top:8px; right:8px; width:38px; height:38px; border:none; border-radius:11px;
+    background:transparent; color:var(--muted); font-size:20px; line-height:1}
+  .welcome-close:hover{color:var(--text); background:var(--card2)}
+
+  /* ---------- player ---------- */
+  .player-sticky{position:sticky; top:0; z-index:60; padding:8px 0 10px;
+    background:linear-gradient(180deg, var(--bg) 82%, transparent)}
+  .player-box{position:relative; max-width:920px; margin:0 auto; aspect-ratio:16/9; max-height:64vh;
+    background:var(--player-bg); border-radius:18px; overflow:hidden; border:1px solid var(--line);
+    box-shadow:0 0 0 1px rgba(0,0,0,.4), 0 18px 44px rgba(0,0,0,.55), 0 0 34px rgba(0,242,255,.12)}
+  .player-box video{width:100%; height:100%; display:block; background:#000}
+  .overlay{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:10px; text-align:center; padding:22px; background:radial-gradient(600px 300px at 50% 40%, rgba(0,242,255,.14), transparent 65%), #05050d; color:#eef1ff}
+  .overlay[hidden]{display:none}
+  #loadOverlay{pointer-events:none}
+  .tap-play{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; background:rgba(3,3,10,.45); color:#fff; border:none; font-weight:700; font-size:17px; z-index:5}
+  .tap-play[hidden]{display:none}
+  .tap-play .tp-circle{width:78px; height:78px; border-radius:50%; display:grid; place-items:center; background:linear-gradient(45deg,var(--cyan),var(--pink)); box-shadow:0 12px 30px rgba(0,0,0,.5)}
+  .unmute-chip{position:absolute; right:12px; bottom:56px; z-index:6; min-height:44px; padding:9px 17px; border-radius:99px; border:1.5px solid var(--cyan); background:rgba(5,5,16,.85); color:var(--cyan); font-weight:700; font-size:14.5px}
+  .unmute-chip[hidden]{display:none}
+  .overlay .big-tv{width:74px; height:74px; opacity:.95}
+  .overlay h2{font-size:clamp(19px,4.4vw,26px); line-height:1.3}
+  .overlay p{color:#aab3d4; font-size:15px; max-width:460px; line-height:1.55}
+  .spinner{width:52px; height:52px; border-radius:50%; border:5px solid rgba(0,242,255,.22);
+    border-top-color:var(--cyan); animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.spinner{animation-duration:2.4s}}
+  .overlay .err-actions{display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:4px}
+  .btn{min-height:46px; padding:10px 20px; border-radius:99px; border:1.5px solid var(--cyan);
+    background:transparent; color:var(--cyan); font-weight:700; font-size:15.5px}
+  .btn.primary{background:linear-gradient(45deg,var(--cyan),var(--pink)); color:#000; border-color:transparent}
+  .btn:active{transform:scale(.98)}
+
+  .nowbar{max-width:920px; margin:10px auto 0; display:flex; align-items:center; gap:10px;
+    background:var(--card); border:1px solid var(--line); border-radius:15px; padding:9px 12px}
+  .live-badge{flex:none; display:inline-flex; align-items:center; gap:6px; font-family:'Rajdhani',sans-serif;
+    font-weight:700; letter-spacing:1.6px; font-size:12px; color:#fff; background:#e5092e;
+    border-radius:7px; padding:4px 9px}
+  .live-badge.off{display:none}
+  .live-badge i{width:7px; height:7px; border-radius:50%; background:#fff; animation:pulse 1.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1} 50%{opacity:.25}}
+  @media (prefers-reduced-motion:reduce){.live-badge i{animation:none}}
+  .now-info{flex:1; min-width:0}
+  .now-name{font-weight:700; font-size:16.5px; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .now-group{color:var(--muted); font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .icon-btn{flex:none; width:44px; height:44px; border-radius:12px; border:1px solid var(--line);
+    background:var(--card2); display:grid; place-items:center; color:var(--text)}
+  .icon-btn svg{width:20px; height:20px}
+  .icon-btn:hover{border-color:var(--cyan)}
+  .icon-btn.fav-on{color:#ffb800; border-color:#ffb800}
+  .icon-btn:disabled{opacity:.35; cursor:default}
+
+  /* ---------- controls ---------- */
+  .controls{padding:16px 0 4px}
+  .search-row{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+  .search-box{flex:1; min-width:210px; position:relative}
+  .search-box svg{position:absolute; left:14px; top:50%; transform:translateY(-50%); width:19px; height:19px; color:var(--muted); pointer-events:none}
+  .search-box input{width:100%; min-height:50px; border-radius:99px; border:1.5px solid var(--line);
+    background:var(--card); padding:11px 18px 11px 43px; font-size:16px; outline:none}
+  .search-box input:focus{border-color:var(--cyan); box-shadow:0 0 0 3px rgba(0,242,255,.18)}
+  .count-pill{flex:none; font-weight:700; font-size:14.5px; color:var(--cyan); border:1px solid var(--line);
+    background:var(--card); border-radius:99px; padding:11px 17px; min-height:50px; display:inline-flex; align-items:center}
+  .tabs{display:flex; flex-wrap:wrap; gap:8px; padding:14px 0 6px}
+  .tab{min-height:44px; padding:9px 17px; border-radius:99px; border:1.5px solid var(--line);
+    background:var(--card); font-weight:600; font-size:15px; display:inline-flex; align-items:center; gap:7px}
+  .tab .tab-count{font-size:12px; font-weight:700; color:var(--muted); background:var(--card2);
+    border-radius:99px; padding:1px 8px}
+  .tab:hover{border-color:var(--cyan)}
+  .tab.active{background:linear-gradient(45deg,var(--cyan),var(--pink)); color:#000; border-color:transparent;
+    box-shadow:0 8px 22px rgba(0,242,255,.25)}
+  .tab.active .tab-count{color:#000; background:rgba(255,255,255,.45)}
+
+  /* ---------- grid ---------- */
+  .status{padding:26px 10px; text-align:center; color:var(--muted); font-size:16px; line-height:1.6}
+  .status .spinner{margin:0 auto 14px}
+  .status .btn{margin-top:14px}
+  .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; padding:12px 0 8px}
+  @media (min-width:560px){.grid{grid-template-columns:repeat(3,1fr)}}
+  @media (min-width:860px){.grid{grid-template-columns:repeat(4,1fr); gap:15px}}
+  @media (min-width:1080px){.grid{grid-template-columns:repeat(5,1fr)}}
+  .ch{position:relative; text-align:left; border:1.5px solid var(--line); background:var(--card);
+    border-radius:17px; padding:12px; display:flex; flex-direction:column; gap:9px; min-height:44px;
+    transition:border-color .18s, transform .18s, box-shadow .18s; width:100%}
+  .ch:hover{border-color:var(--cyan); transform:translateY(-3px); box-shadow:var(--shadow)}
+  .ch.active{border-color:var(--pink); box-shadow:0 0 0 2px rgba(255,0,127,.35), 0 12px 28px rgba(255,0,127,.18)}
+  .ch-logo{height:72px; border-radius:12px; background:var(--logo-bg); display:grid; place-items:center; overflow:hidden; padding:8px}
+  .ch-logo img{max-width:100%; max-height:100%; object-fit:contain}
+  .ch-letter{font-family:'Orbitron',sans-serif; font-weight:900; font-size:30px; color:#14142c}
+  .ch-name{font-weight:700; font-size:15.5px; line-height:1.3; display:-webkit-box; -webkit-line-clamp:2;
+    -webkit-box-orient:vertical; overflow:hidden; min-height:2.6em}
+  .ch-meta{display:flex; align-items:center; gap:7px; flex-wrap:wrap}
+  .ch-group{color:var(--muted); font-size:12.5px; line-height:1.3}
+  .ch-live{display:inline-flex; align-items:center; gap:5px; font-family:'Rajdhani',sans-serif; font-weight:700;
+    letter-spacing:1.2px; font-size:10.5px; color:#ff3355}
+  .ch-live i{width:6px; height:6px; border-radius:50%; background:#ff3355}
+  .ch-http{font-size:10.5px; font-weight:700; color:#b97a00; border:1px solid rgba(185,122,0,.5); border-radius:5px; padding:0 5px}
+  .ch-star{position:absolute; top:6px; right:6px; width:38px; height:38px; border:none; border-radius:11px;
+    background:rgba(10,10,24,.55); color:#cfd6f5; display:grid; place-items:center; z-index:2}
+  .ch-star svg{width:19px; height:19px}
+  .ch-star.on{color:#ffb800}
+  .ch-playing{position:absolute; top:10px; left:10px; z-index:2; font-family:'Rajdhani',sans-serif; font-weight:700;
+    letter-spacing:1.4px; font-size:10.5px; color:#fff; background:linear-gradient(45deg,var(--pink),var(--purple));
+    border-radius:6px; padding:3px 8px; display:none}
+  .ch.active .ch-playing{display:inline-block}
+  /* ---------- popular ---------- */
+  .popular{margin-top:18px; border:1px solid rgba(255,184,0,.35); border-radius:18px; padding:14px 14px 6px;
+    background:linear-gradient(160deg, rgba(255,184,0,.08), rgba(255,0,127,.06) 55%, transparent)}
+  .pop-head{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; padding:0 2px}
+  .pop-head h2{font-size:19px; display:inline-flex; align-items:center; gap:8px}
+  .pop-head h2 svg{width:20px; height:20px; color:#ffb800}
+  .pop-head span{color:var(--muted); font-size:13.5px}
+  .pop-grid{padding-top:10px}
+  .more-row{text-align:center; padding:14px 0 30px}
+  .more-row .btn{min-width:220px}
+  .shown-note{color:var(--muted); font-size:13.5px; margin-top:9px}
+
+  footer{border-top:1px solid var(--line); margin-top:16px; padding:26px 0 34px; text-align:center}
+  footer .f-brand{font-family:'Orbitron',sans-serif; font-weight:900; font-size:19px;
+    background:linear-gradient(45deg,var(--cyan),var(--pink)); -webkit-background-clip:text; background-clip:text; color:transparent}
+  footer p{color:var(--muted); font-size:14px; line-height:1.65; margin-top:6px}
+  footer .f-links{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:13px}
+  footer .f-links a{min-height:42px; display:inline-flex; align-items:center; gap:7px; padding:8px 17px;
+    border:1px solid var(--line); border-radius:99px; text-decoration:none; font-weight:600; font-size:14.5px; background:var(--card)}
+  footer .f-links a:hover{border-color:var(--cyan)}
+  footer .f-links svg{width:17px; height:17px}
+  @media (max-width:480px){
+    .brand-mark{width:44px; height:44px}
+    .brand-name{font-size:20px}
+    .brand-sub{font-size:10px; letter-spacing:2.4px}
+    .head-row{gap:8px}
+    .head-actions{gap:6px}
+    .hbtn{padding:8px 10px}
+    .icon-btn{width:40px; height:40px}
+    .hbtn.tg span{display:none}
+    .hbtn.tg{padding:8px 12px}
+    .ch-logo{height:62px}
+    .now-name{font-size:15px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap head-row">
+    <a class="brand" href="#" id="brandLink" aria-label="SoURoV TV">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 64 64" fill="none"><rect x="5" y="15" width="54" height="37" rx="8" stroke="#00f2ff" stroke-width="4"/><path d="M27 25l15 8.5L27 42z" fill="#ff007f"/><path d="M22 58h20" stroke="#00f2ff" stroke-width="4" stroke-linecap="round"/></svg>
+      </span>
+      <span>
+        <span class="brand-name">SoURoV TV</span><br>
+        <span class="brand-sub">Live Streaming</span>
+      </span>
+    </a>
+    <div class="head-actions">
+      <button class="hbtn" id="langBtn" type="button" aria-label="Language / ভাষা">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+        <span id="langLabel">EN</span>
+      </button>
+      <button class="hbtn" id="themeBtn" type="button" aria-label="Theme">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="hbtn tg" href="https://t.me/sourov_tv" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.4 18.8 19c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.4-4.7L18 6.7c.4-.3-.1-.5-.6-.2L7 13.1 2.6 11.7c-1-.3-1-1 .2-1.4l17.3-6.7c.8-.3 1.5.2 1.8.8z"/></svg>
+        <span>Telegram</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="notice" role="note">
+    <span class="notice-tag" id="noticeTag">বিজ্ঞপ্তি</span>
+    <div class="notice-track"><p class="notice-text" id="noticeText"></p></div>
+  </div>
+
+  <section class="welcome" id="welcomeBox">
+    <span class="official">Official Release · Version 3.2</span>
+    <h1 id="welcomeTitle">Dear User, Welcome!</h1>
+    <p id="welcomeText"></p>
+    <a class="join" href="https://t.me/sourov_tv" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.4 18.8 19c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.4-4.7L18 6.7c.4-.3-.1-.5-.6-.2L7 13.1 2.6 11.7c-1-.3-1-1 .2-1.4l17.3-6.7c.8-.3 1.5.2 1.8.8z"/></svg>
+      <span id="joinLabel">Join Now</span>
+    </a>
+    <button class="welcome-close" id="welcomeClose" type="button" aria-label="Close">×</button>
+  </section>
+</div>
+
+<div class="player-sticky" id="playerSticky">
+  <div class="wrap">
+    <div class="player-box">
+      <video id="video" controls playsinline preload="none"></video>
+      <div class="overlay" id="idleOverlay">
+        <svg class="big-tv" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="5" y="15" width="54" height="37" rx="8" stroke="#00f2ff" stroke-width="3.5"/><path d="M27 25l15 8.5L27 42z" fill="#ff007f"/><path d="M22 58h20" stroke="#00f2ff" stroke-width="3.5" stroke-linecap="round"/></svg>
+        <h2 id="idleTitle"></h2>
+        <p id="idleText"></p>
+      </div>
+      <div class="overlay" id="loadOverlay" hidden>
+        <div class="spinner" aria-hidden="true"></div>
+        <h2 id="loadTitle"></h2>
+        <p id="loadText"></p>
+      </div>
+      <button class="tap-play" id="tapPlay" type="button" hidden>
+        <span class="tp-circle"><svg width="34" height="34" viewBox="0 0 24 24" fill="#000" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        <span id="tapPlayLabel"></span>
+      </button>
+      <button class="unmute-chip" id="unmuteBtn" type="button" hidden></button>
+      <div class="overlay" id="errOverlay" hidden>
+        <h2 id="errTitle"></h2>
+        <p id="errText"></p>
+        <div class="err-actions">
+          <button class="btn primary" id="retryBtn" type="button"></button>
+          <button class="btn" id="nextErrBtn" type="button"></button>
+        </div>
+      </div>
+    </div>
+    <div class="nowbar">
+      <span class="live-badge off" id="liveBadge"><i></i>LIVE</span>
+      <div class="now-info">
+        <div class="now-name" id="nowName"></div>
+        <div class="now-group" id="nowGroup"></div>
+      </div>
+      <button class="icon-btn" id="prevBtn" type="button" aria-label="Previous channel">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2.5v14H6zM20 5.5v13L10 12z"/></svg>
+      </button>
+      <button class="icon-btn" id="nextBtn" type="button" aria-label="Next channel">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 5H18v14h-2.5zM4 5.5v13L14 12z"/></svg>
+      </button>
+      <button class="icon-btn" id="favNowBtn" type="button" aria-label="Favorite">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="controls">
+    <div class="search-row">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="searchInput" type="search" autocomplete="off">
+      </div>
+      <span class="count-pill" id="countPill"></span>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Channel categories"></nav>
+  </div>
+
+  <section class="popular" id="popularBox" hidden aria-label="Popular channels">
+    <div class="pop-head">
+      <h2><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><span id="popTitle"></span></h2>
+      <span id="popSub"></span>
+    </div>
+    <div class="grid pop-grid" id="popGrid"></div>
+  </section>
+
+  <div class="status" id="statusBox" hidden></div>
+  <div class="grid" id="grid"></div>
+  <div class="more-row" id="moreRow" hidden>
+    <button class="btn primary" id="moreBtn" type="button"></button>
+    <p class="shown-note" id="shownNote"></p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-brand">SoURoV TV</div>
+    <p id="footerNote"></p>
+    <div class="f-links">
+      <a href="https://t.me/sourov_tv" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.4 18.8 19c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.4-4.7L18 6.7c.4-.3-.1-.5-.6-.2L7 13.1 2.6 11.7c-1-.3-1-1 .2-1.4l17.3-6.7c.8-.3 1.5.2 1.8.8z"/></svg>
+        <span id="footTgChannel"></span>
+      </a>
+      <a href="https://t.me/sourov_ray" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.4-3.6 4.4-5.4 8-5.4s6.6 1.8 8 5.4"/></svg>
+        <span id="footOwner"></span>
+      </a>
+    </div>
+    <p style="margin-top:16px">© 2026 SoURoV RaY · SoURoV TV</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var PL = {
+    bd:   "https://iptv-org.github.io/iptv/countries/bd.m3u",
+    india:"https://iptv-org.github.io/iptv/countries/in.m3u",
+    ben:  "https://iptv-org.github.io/iptv/languages/ben.m3u",
+    news: "https://iptv-org.github.io/iptv/categories/news.m3u",
+    ent:  "https://iptv-org.github.io/iptv/categories/entertainment.m3u",
+    kids: "https://iptv-org.github.io/iptv/categories/kids.m3u",
+    anim: "https://iptv-org.github.io/iptv/categories/animation.m3u",
+    sports:"https://iptv-org.github.io/iptv/categories/sports.m3u",
+    movies:"https://iptv-org.github.io/iptv/categories/movies.m3u",
+    music:"https://iptv-org.github.io/iptv/categories/music.m3u",
+    world:"https://iptv-org.github.io/iptv/index.m3u"
+  };
+  // Bangladesh + India first — that's what people here watch most.
+  // "local" tabs lead with BD/India/Bangla channels, then the worldwide list.
+  var CATEGORIES = [
+    {id:"bd",     bn:"বাংলাদেশ", en:"Bangladesh", urls:[PL.bd], pinned:true},
+    {id:"india",  bn:"ভারত",     en:"India",      urls:[PL.india], pinned:true},
+    {id:"ben",    bn:"বাংলা",    en:"Bangla",     urls:[PL.ben], pinned:true},
+    {id:"news",   bn:"খবর",      en:"News",       localGroup:/news/i, urls:[PL.news], pinned:true},
+    {id:"ent",    bn:"বিনোদন",   en:"Entertainment", localGroup:/entertainment/i, urls:[PL.ent], pinned:true},
+    {id:"kids",   bn:"কার্টুন",  en:"Cartoon",    localGroup:/kids|animation/i, urls:[PL.kids, PL.anim], pinned:true},
+    {id:"sports", bn:"খেলা",     en:"Sports",     urls:[PL.sports]},
+    {id:"movies", bn:"সিনেমা",   en:"Movies",     urls:[PL.movies]},
+    {id:"music",  bn:"গান",      en:"Music",      urls:[PL.music]},
+    {id:"fav",    bn:"প্রিয়",   en:"Favorites",  urls:null},
+    {id:"world",  bn:"বিশ্ব",    en:"All World",  urls:[PL.world]}
+  ];
+
+  // Most-watched channels, pinned to the top wherever they exist in a
+  // playlist (matched by name only — streams always come from iptv-org).
+  var PINNED = [
+    "somoytv","jamunatv","atn bangla","ntv","rtv","banglavision","channel i",
+    "ekattor","independent tv","dbcnews","news24","maasranga","deepto","gazi tv","btv",
+    "star jalsha","zee bangla","colors bangla","sony aath","aakash aath","aakaash aath",
+    "abp ananda","tv9 bangla","news18 bangla","dd bangla",
+    "star plus","colors","zee tv","sony sab","abp news","aaj tak","ndtv","dd national",
+    "pogo","cartoon network","hungama","sony yay","gubbare","etv bal bharat","duronto"
+  ];
+  function normName(s){
+    return (s || "").toLowerCase()
+      .replace(/\((?:\d+[pi]?|hd|sd|fhd|uhd|4k)\)/g, " ")
+      .replace(/\[[^\]]*\]/g, " ")
+      .replace(/[^a-z0-9]+/g, "");
+  }
+  var PINNED_NORM = PINNED.map(normName);
+  // Exact name, or name + a plain suffix (TV/HD/24x7) — so "NTV Telugu"
+  // and "BTV (Indonesia)" never steal the pin from the real NTV/BTV.
+  var PIN_SUFFIX = {"":1, "tv":1, "hd":1, "24x7":1, "bangladesh":1, "india":1, "pakistan":1};
+  function pinIndex(name){
+    var n = normName(name);
+    for (var i = 0; i < PINNED_NORM.length; i++){
+      if (n.indexOf(PINNED_NORM[i]) === 0 &&
+          PIN_SUFFIX[n.slice(PINNED_NORM[i].length)]) return i;
+    }
+    return 999;
+  }
+  function sortChannels(list, usePinned){
+    function tier(ch){
+      var http = ch.url.indexOf("https://") !== 0;
+      var pinned = usePinned && pinIndex(ch.name) !== 999;
+      if (pinned && !http) return 0;
+      if (ch._local && !http) return 1;
+      if (pinned && http) return 2;
+      if (ch._local && http) return 3;
+      return http ? 5 : 4;
+    }
+    return list.map(function(ch, idx){ return {ch: ch, idx: idx}; })
+      .sort(function(a, b){
+        var ta = tier(a.ch), tb = tier(b.ch);
+        if (ta !== tb) return ta - tb;
+        if (usePinned){
+          var pa = pinIndex(a.ch.name), pb = pinIndex(b.ch.name);
+          if (pa !== pb) return pa - pb;
+        }
+        return a.idx - b.idx;
+      })
+      .map(function(x){ return x.ch; });
+  }
+  var BATCH = 60;
+
+  var STR = {
+    bn:{
+      noticeTag:"বিজ্ঞপ্তি",
+      notice:"জরুরি বিজ্ঞপ্তি: লাইভ স্ট্রিমিং নিরবচ্ছিন্নভাবে উপভোগ করতে আপনার ইন্টারনেট কানেকশন বা নেটওয়ার্ক সচল রাখুন। সার্ভার লোড হওয়ার কারণে যেকোনো টিভি চ্যানেল চালু হতে ৫ থেকে ১০ সেকেন্ড সময় নিতে পারে, তাই অনুগ্রহ করে ধৈর্য ধরে অপেক্ষা করুন। কোনো চ্যানেল আটকে গেলে পেজটি একবার Refresh করুন। ধন্যবাদ! — SoURoV RaY (Admin)",
+      welcome:"Free Live SoURoV TV-এর সব Latest Update ও Live Link-এর জন্য সরাসরি Join Now বাটনে ক্লিক করে আমাদের অফিসিয়াল Telegram Channel-এ যুক্ত হয়ে যান!",
+      join:"Join Now — Telegram Channel",
+      idleTitle:"একটা channel বেছে নাও",
+      idleText:"নিচের list থেকে পছন্দের channel-এ click করলেই এখানে live চলবে। বাংলাদেশ, ভারত, খবর, বিনোদন, কার্টুন, স্টার জলসা — সব এক জায়গায়।",
+      popTitle:"জনপ্রিয় চ্যানেল",
+      popSub:"সবাই যেগুলো বেশি দেখে — বাংলাদেশ ও ভারতের সেরাগুলো",
+      loading:"channel চালু হচ্ছে…",
+      loadWait:"৫–১০ সেকেন্ড সময় লাগতে পারে, একটু অপেক্ষা করো।",
+      errTitle:"এই channel-টা এখন চলছে না",
+      errText:"Stream-টা বন্ধ থাকতে পারে, বা তোমার এলাকা থেকে চলতে নাও পারে। অন্য একটা try করো।",
+      retry:"আবার চেষ্টা করো",
+      tapPlay:"চালাতে tap করো",
+      unmute:"শব্দ চালু করো",
+      errHttp:"এই channel-এর stream শুধু HTTP-তে আছে, তাই HTTPS page-এ browser এটা block করে দেয়। HTTPS stream আছে এমন অন্য channel try করো।",
+      errUnsupported:"এই browser বা preview-তে live stream চালানো যাচ্ছে না। Page-টা Chrome browser-এ খুলে আবার try করো।",
+      errNetwork:"Stream-টায় connect করা যাচ্ছে না — বন্ধ থাকতে পারে, তোমার এলাকা থেকে block থাকতে পারে, অথবা এই preview-তে বাইরের stream আটকে যেতে পারে। অন্য channel try করো; Netlify version-টা Chrome-এ খুললে চলার কথা।",
+      nextCh:"পরের channel",
+      searchPh:"Channel খুঁজো… যেমন: Star Jalsha, ATN, Zee Bangla",
+      channels:"টা channel",
+      loadingList:"Channel list আসছে…",
+      loadFail:"Channel list আনতে পারলাম না। Internet connection check করে আবার চেষ্টা করো।",
+      reload:"আবার load করো",
+      noResult:"এই নামে কোনো channel পেলাম না। অন্য নামে খুঁজে দেখো।",
+      favEmpty:"এখনো কোনো প্রিয় channel নেই। যেকোনো channel-এর তারা (★) বাটনে চাপ দিলেই এখানে জমা হবে।",
+      more:"আরো channel দেখাও",
+      showing:function(a,b){return "দেখানো হচ্ছে "+a+" / "+b+" টা channel";},
+      selectCh:"Select a channel",
+      ready:"নিচ থেকে channel বেছে নাও",
+      playing:"চলছে",
+      footerNote:"Channel list আসে iptv-org-এর public playlist থেকে, তাই নিজে নিজেই update হয়। কিছু stream মাঝে মাঝে বন্ধ বা এলাকাভেদে block থাকতে পারে — সেটা চললে অন্য channel try করো।",
+      footTg:"Telegram Channel",
+      footOwner:"Owner by SoURoV"
+    },
+    en:{
+      noticeTag:"Notice",
+      notice:"Important notice: keep your internet connection active for uninterrupted live streaming. A channel may take 5 to 10 seconds to start because of server load, so please wait patiently. If a channel gets stuck, refresh the page once. Thank you! — SoURoV RaY (Admin)",
+      welcome:"For all the latest updates and live links of Free Live SoURoV TV, tap Join Now and join our official Telegram channel!",
+      join:"Join Now — Telegram Channel",
+      idleTitle:"Pick a channel",
+      idleText:"Tap any channel below and it plays live right here — Bangladesh, India, news, entertainment, cartoon, Star Jalsha and more in one place.",
+      popTitle:"Popular Channels",
+      popSub:"The most-watched from Bangladesh & India",
+      loading:"Starting channel…",
+      loadWait:"It can take 5–10 seconds, please wait a moment.",
+      errTitle:"This channel isn't playing right now",
+      errText:"The stream may be offline or blocked in your region. Try another one.",
+      retry:"Try again",
+      tapPlay:"Tap to play",
+      unmute:"Turn sound on",
+      errHttp:"This channel's stream is HTTP-only, so the browser blocks it on an HTTPS page. Try a channel with an HTTPS stream.",
+      errUnsupported:"Live streams can't play in this browser or preview. Open the page in Chrome and try again.",
+      errNetwork:"Can't connect to this stream — it may be offline, blocked in your region, or external streams may be blocked in this preview. Try another channel; the Netlify version in Chrome should play.",
+      nextCh:"Next channel",
+      searchPh:"Search channels… e.g. Star Jalsha, ATN, Zee Bangla",
+      channels:"channels",
+      loadingList:"Loading channel list…",
+      loadFail:"Could not load the channel list. Check your internet connection and try again.",
+      reload:"Load again",
+      noResult:"No channel found with that name. Try a different search.",
+      favEmpty:"No favorite channels yet. Tap the star (★) on any channel and it will be saved here.",
+      more:"Show more channels",
+      showing:function(a,b){return "Showing "+a+" of "+b+" channels";},
+      selectCh:"Select a channel",
+      ready:"Pick a channel below",
+      playing:"PLAYING",
+      footerNote:"Channel lists come from iptv-org's public playlists, so they update on their own. Some streams may be offline or region-blocked from time to time — if one doesn't play, try another.",
+      footTg:"Telegram Channel",
+      footOwner:"Owner by SoURoV"
+    }
+  };
+
+  var lang = "bn";
+  var state = {
+    cat: "bd",
+    cache: {},          // catId -> [channels]
+    list: [],           // channels of current category
+    filtered: [],       // after search
+    shown: BATCH,
+    query: "",
+    current: null,      // playing channel object
+    currentList: []     // list the current channel came from (for prev/next)
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var video = $("video"), grid = $("grid"), tabsEl = $("tabs"), statusBox = $("statusBox");
+
+  function t(){ return STR[lang]; }
+  function fmt(n){ return n.toLocaleString(lang === "bn" ? "bn-BD" : "en-US"); }
+
+  /* ---------- favorites (saved on this device) ---------- */
+  var FAV_KEY = "sourovtv-favorites";
+  var favorites = [];
+  try { favorites = JSON.parse(localStorage.getItem(FAV_KEY) || "[]") || []; } catch(e){ favorites = []; }
+  function saveFavs(){ try { localStorage.setItem(FAV_KEY, JSON.stringify(favorites)); } catch(e){} }
+  function isFav(ch){ return !!ch && favorites.some(function(f){ return f.url === ch.url; }); }
+  function toggleFav(ch){
+    if (isFav(ch)) favorites = favorites.filter(function(f){ return f.url !== ch.url; });
+    else favorites.unshift({name:ch.name, url:ch.url, logo:ch.logo, group:ch.group});
+    saveFavs();
+    updateFavUI();
+    if (state.cat === "fav") applyList();
+    else refreshStars();
+  }
+
+  /* ---------- M3U parsing ---------- */
+  function parseM3U(text){
+    var lines = text.split(/\r?\n/);
+    var out = [], seen = {}, pending = null;
+    for (var i = 0; i < lines.length; i++){
+      var line = lines[i].trim();
+      if (!line) continue;
+      if (line.indexOf("#EXTINF") === 0){
+        var logo = (line.match(/tvg-logo="([^"]*)"/) || [])[1] || "";
+        var group = (line.match(/group-title="([^"]*)"/) || [])[1] || "";
+        var name = "", inQ = false;
+        for (var j = 0; j < line.length; j++){
+          var c = line[j];
+          if (c === '"') inQ = !inQ;
+          else if (c === "," && !inQ){ name = line.slice(j + 1).trim(); break; }
+        }
+        pending = {name: name || "Unknown channel", logo: logo, group: group.replace(/;/g, " · ")};
+      } else if (line[0] === "#"){
+        continue; // #EXTVLCOPT etc.
+      } else if (pending){
+        var key = pending.name + "|" + line;
+        if (!seen[key]){
+          seen[key] = 1;
+          out.push({name: pending.name, logo: pending.logo, group: pending.group, url: line});
+        }
+        pending = null;
+      }
+    }
+    return out;
+  }
+
+  /* ---------- category loading ---------- */
+  function catById(id){
+    for (var i = 0; i < CATEGORIES.length; i++) if (CATEGORIES[i].id === id) return CATEGORIES[i];
+    return CATEGORIES[0];
+  }
+
+  function loadCategory(id){
+    state.cat = id;
+    renderTabs();
+    if (id === "fav"){
+      state.list = favorites.slice();
+      applyList();
+      return;
+    }
+    if (state.cache[id]){
+      state.list = state.cache[id];
+      applyList();
+      return;
+    }
+    showStatus("loading");
+    grid.innerHTML = "";
+    $("moreRow").hidden = true;
+    $("countPill").textContent = "…";
+    buildCategory(catById(id))
+      .then(function(channels){
+        state.cache[id] = channels;
+        if (state.cat !== id) return; // user already switched away
+        state.list = channels;
+        renderTabs();
+        applyList();
+      })
+      .catch(function(){
+        if (state.cat !== id) return;
+        showStatus("error");
+        $("countPill").textContent = "0 " + t().channels;
+      });
+  }
+
+  /* playlists are fetched once and shared between tabs */
+  var playlistCache = {};
+  function fetchPlaylist(url){
+    if (!playlistCache[url]){
+      playlistCache[url] = fetch(url)
+        .then(function(r){ if (!r.ok) throw new Error(r.status); return r.text(); })
+        .then(parseM3U)
+        .catch(function(err){ delete playlistCache[url]; throw err; });
+    }
+    return playlistCache[url];
+  }
+  function mergeDedupe(lists){
+    var byName = {}, out = [];
+    lists.forEach(function(list){
+      list.forEach(function(src){
+        var key = normName(src.name);
+        var ch = byName[key];
+        if (!ch){
+          ch = {name: src.name, logo: src.logo, group: src.group, url: src.url, alts: []};
+          if (src._local) ch._local = 1;
+          byName[key] = ch;
+          out.push(ch);
+          return;
+        }
+        if (src._local) ch._local = 1;
+        if (!ch.logo && src.logo) ch.logo = src.logo;
+        if (src.url === ch.url || ch.alts.indexOf(src.url) !== -1) return;
+        // an https stream always becomes the main one; the rest are fallbacks
+        if (ch.url.indexOf("https://") !== 0 && src.url.indexOf("https://") === 0){
+          ch.alts.unshift(ch.url);
+          ch.url = src.url;
+        } else {
+          ch.alts.push(src.url);
+        }
+      });
+    });
+    return out;
+  }
+  function buildCategory(cat){
+    var main = Promise.all(cat.urls.map(fetchPlaylist));
+    if (!cat.localGroup){
+      return main.then(function(lists){ return sortChannels(mergeDedupe(lists), cat.pinned); });
+    }
+    // BD + India + Bangla channels of this kind first, worldwide ones after
+    var local = Promise.all([PL.bd, PL.india, PL.ben].map(fetchPlaylist));
+    return Promise.all([local, main]).then(function(res){
+      var localCh = mergeDedupe(res[0]).filter(function(ch){
+        return cat.localGroup.test(ch.group || "");
+      });
+      localCh.forEach(function(ch){ ch._local = 1; });
+      var rest = mergeDedupe(res[1]);
+      return sortChannels(mergeDedupe([localCh, rest]), cat.pinned);
+    });
+  }
+
+  /* ---------- popular row (BD + India + Bangla pinned channels) ---------- */
+  var popularList = [];
+  function buildPopular(){
+    Promise.all([PL.bd, PL.india, PL.ben].map(fetchPlaylist))
+      .then(function(lists){
+        var all = mergeDedupe(lists);
+        var byPin = {};
+        all.forEach(function(ch){
+          var p = pinIndex(ch.name);
+          if (p === 999) return;
+          // prefer an https stream when a channel appears more than once
+          if (!byPin[p] || (byPin[p].url.indexOf("https://") !== 0 &&
+                            ch.url.indexOf("https://") === 0)) byPin[p] = ch;
+        });
+        popularList = Object.keys(byPin)
+          .sort(function(a, b){
+            var ha = byPin[a].url.indexOf("https://") === 0 ? 0 : 1;
+            var hb = byPin[b].url.indexOf("https://") === 0 ? 0 : 1;
+            return ha - hb || a - b;
+          })
+          .map(function(k){ return byPin[k]; });
+        renderPopular();
+      })
+      .catch(function(){ /* popular row is a bonus; the tabs still work */ });
+  }
+  function renderPopular(){
+    var box = $("popularBox"), popGrid = $("popGrid");
+    var show = popularList.length && state.cat === "bd" && !state.query.trim();
+    box.hidden = !show;
+    if (!show) return;
+    popGrid.innerHTML = "";
+    var frag = document.createDocumentFragment();
+    popularList.forEach(function(ch){ frag.appendChild(channelCard(ch, popularList)); });
+    popGrid.appendChild(frag);
+  }
+
+  function applyList(){
+    var q = state.query.trim().toLowerCase();
+    state.filtered = q
+      ? state.list.filter(function(ch){
+          return ch.name.toLowerCase().indexOf(q) !== -1 ||
+                 (ch.group || "").toLowerCase().indexOf(q) !== -1;
+        })
+      : state.list.slice();
+    state.shown = BATCH;
+    renderGrid();
+  }
+
+  function showStatus(kind){
+    statusBox.hidden = false;
+    statusBox.innerHTML = "";
+    if (kind === "loading"){
+      var sp = document.createElement("div"); sp.className = "spinner";
+      var p = document.createElement("p"); p.textContent = t().loadingList;
+      statusBox.appendChild(sp); statusBox.appendChild(p);
+    } else if (kind === "error"){
+      var p2 = document.createElement("p"); p2.textContent = t().loadFail;
+      var b = document.createElement("button");
+      b.className = "btn primary"; b.type = "button"; b.textContent = t().reload;
+      b.addEventListener("click", function(){ loadCategory(state.cat); });
+      statusBox.appendChild(p2); statusBox.appendChild(b);
+    } else if (kind === "empty"){
+      var p3 = document.createElement("p");
+      p3.textContent = state.cat === "fav" && !state.query ? t().favEmpty : t().noResult;
+      statusBox.appendChild(p3);
+    }
+  }
+
+  /* ---------- rendering ---------- */
+  function renderTabs(){
+    tabsEl.innerHTML = "";
+    CATEGORIES.forEach(function(cat){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "tab" + (cat.id === state.cat ? " active" : "");
+      b.setAttribute("aria-pressed", cat.id === state.cat ? "true" : "false");
+      var label = document.createElement("span");
+      label.textContent = (cat.id === "fav" ? "★ " : "") + cat[lang];
+      b.appendChild(label);
+      var count = cat.id === "fav" ? favorites.length
+                : (state.cache[cat.id] ? state.cache[cat.id].length : null);
+      if (count !== null){
+        var c = document.createElement("span");
+        c.className = "tab-count";
+        c.textContent = fmt(count);
+        b.appendChild(c);
+      }
+      b.addEventListener("click", function(){
+        if (state.cat !== cat.id) loadCategory(cat.id);
+      });
+      tabsEl.appendChild(b);
+    });
+  }
+
+  var STAR_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>';
+
+  function channelCard(ch, fromList){
+    var card = document.createElement("div");
+    card.className = "ch" + (state.current && state.current.url === ch.url ? " active" : "");
+    card.setAttribute("role", "button");
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("aria-label", ch.name);
+    card.dataset.url = ch.url;
+
+    var playing = document.createElement("span");
+    playing.className = "ch-playing";
+    playing.textContent = t().playing;
+    card.appendChild(playing);
+
+    var star = document.createElement("button");
+    star.type = "button";
+    star.className = "ch-star" + (isFav(ch) ? " on" : "");
+    star.innerHTML = STAR_SVG;
+    star.setAttribute("aria-label", "Favorite: " + ch.name);
+    star.addEventListener("click", function(ev){
+      ev.stopPropagation();
+      toggleFav(ch);
+    });
+    card.appendChild(star);
+
+    var logoBox = document.createElement("div");
+    logoBox.className = "ch-logo";
+    if (ch.logo){
+      var img = document.createElement("img");
+      img.src = ch.logo;
+      img.alt = "";
+      img.loading = "lazy";
+      img.referrerPolicy = "no-referrer";
+      img.addEventListener("error", function(){
+        logoBox.innerHTML = "";
+        var l = document.createElement("span");
+        l.className = "ch-letter";
+        l.textContent = (ch.name.replace(/^[^A-Za-z\u0980-\u09FF]+/, "")[0] || "TV").toUpperCase();
+        logoBox.appendChild(l);
+      });
+      logoBox.appendChild(img);
+    } else {
+      var letter = document.createElement("span");
+      letter.className = "ch-letter";
+      letter.textContent = (ch.name.replace(/^[^A-Za-z\u0980-\u09FF]+/, "")[0] || "TV").toUpperCase();
+      logoBox.appendChild(letter);
+    }
+    card.appendChild(logoBox);
+
+    var name = document.createElement("div");
+    name.className = "ch-name";
+    name.textContent = ch.name;
+    card.appendChild(name);
+
+    var meta = document.createElement("div");
+    meta.className = "ch-meta";
+    var live = document.createElement("span");
+    live.className = "ch-live";
+    live.innerHTML = "<i></i>LIVE";
+    meta.appendChild(live);
+    if (ch.url.indexOf("http://") === 0){
+      var http = document.createElement("span");
+      http.className = "ch-http";
+      http.textContent = "HTTP \u26a0";
+      http.title = "HTTP stream — HTTPS page-এ browser block করতে পারে";
+      meta.appendChild(http);
+    }
+    if (ch.group){
+      var g = document.createElement("span");
+      g.className = "ch-group";
+      g.textContent = ch.group;
+      meta.appendChild(g);
+    }
+    card.appendChild(meta);
+
+    function play(){ playChannel(ch, fromList || state.filtered); }
+    card.addEventListener("click", play);
+    card.addEventListener("keydown", function(ev){
+      if (ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); play(); }
+    });
+    return card;
+  }
+
+  function renderGrid(){
+    renderPopular();
+    var total = state.filtered.length;
+    $("countPill").textContent = fmt(total) + " " + t().channels;
+    grid.innerHTML = "";
+    if (!total){
+      showStatus("empty");
+      $("moreRow").hidden = true;
+      return;
+    }
+    statusBox.hidden = true;
+    var slice = state.filtered.slice(0, state.shown);
+    var frag = document.createDocumentFragment();
+    slice.forEach(function(ch){ frag.appendChild(channelCard(ch)); });
+    grid.appendChild(frag);
+    var more = total > state.shown;
+    $("moreRow").hidden = !more;
+    if (more){
+      $("moreBtn").textContent = t().more;
+      $("shownNote").textContent = t().showing(fmt(slice.length), fmt(total));
+    }
+  }
+
+  function refreshStars(){
+    Array.prototype.forEach.call(document.querySelectorAll("#grid .ch, #popGrid .ch"), function(card){
+      var url = card.dataset.url;
+      var star = card.querySelector(".ch-star");
+      if (star) star.classList.toggle("on", favorites.some(function(f){ return f.url === url; }));
+    });
+    renderTabs();
+  }
+
+  function markActiveCard(){
+    Array.prototype.forEach.call(document.querySelectorAll("#grid .ch, #popGrid .ch"), function(card){
+      card.classList.toggle("active", !!state.current && card.dataset.url === state.current.url);
+    });
+  }
+
+  /* ---------- player ---------- */
+  /* Playback tries, in order: every known URL for the channel (https
+     upgrade first for http streams), then the other engine. hls.js
+     needs CORS; native playback (Safari, Samsung, some WebViews)
+     often does not — and browsers that claim native HLS but fail
+     still get hls.js. Only when every attempt fails does the error
+     UI appear; non-fatal hls.js errors never trigger it. */
+  var hls = null, playToken = 0, attemptSerial = 0;
+  var attempts = [], attemptIdx = 0, attemptEngine = null;
+  var watchdog = null, waitingTimer = null, recoveries = 0;
+  var autoplayMuted = false, playUnsupported = false, lastErrReason = "network";
+
+  function showOverlay(which){
+    $("idleOverlay").hidden = which !== "idle";
+    $("loadOverlay").hidden = which !== "loading";
+    $("errOverlay").hidden = which !== "error";
+    if (which === "error" || which === "idle") $("tapPlay").hidden = true;
+  }
+  function clearWatchdog(){ if (watchdog){ clearTimeout(watchdog); watchdog = null; } }
+  function destroyHls(){ if (hls){ try { hls.destroy(); } catch(e){} hls = null; } }
+  function stopStream(){
+    clearWatchdog();
+    destroyHls();
+    attemptEngine = null;
+    video.removeAttribute("src");
+    try { video.load(); } catch(e){}
+  }
+  function errTextFor(reason){
+    if (reason === "http") return t().errHttp;
+    if (reason === "unsupported") return t().errUnsupported;
+    return t().errNetwork;
+  }
+  function failPlayback(reason){
+    clearWatchdog();
+    destroyHls();
+    attemptEngine = null;
+    lastErrReason = reason || "network";
+    $("errText").textContent = errTextFor(lastErrReason);
+    showOverlay("error");
+    $("unmuteBtn").hidden = true;
+    $("liveBadge").classList.add("off");
+  }
+  function finalReason(){
+    if (playUnsupported) return "unsupported";
+    if (state.current && state.current.url.indexOf("http://") === 0 &&
+        location.protocol === "https:") return "http";
+    return "network";
+  }
+
+  /* If the main hls.js CDN was blocked, try two more before giving up
+     on MSE playback (a blocked library must not kill every channel). */
+  function ensureHls(cb){
+    if (window.Hls) return cb(true);
+    var cdns = [
+      "https://unpkg.com/hls.js@1.5.13/dist/hls.min.js",
+      "https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js"
+    ];
+    var i = 0;
+    (function next(){
+      if (window.Hls) return cb(true);
+      if (i >= cdns.length) return cb(false);
+      var done = false;
+      var sc = document.createElement("script");
+      sc.src = cdns[i++];
+      sc.onload = function(){ if (!done){ done = true; next(); } };
+      sc.onerror = function(){ if (!done){ done = true; next(); } };
+      setTimeout(function(){ if (!done){ done = true; next(); } }, 7000);
+      document.head.appendChild(sc);
+    })();
+  }
+
+  function buildAttempts(ch, hlsReady){
+    var urls = [ch.url].concat(ch.alts || []).slice(0, 3);
+    var direct = /\.(mp4|webm|mkv|mov|mp3|m4a)(\?|$)/i.test(ch.url);
+    var mse = !!(hlsReady && window.Hls && Hls.isSupported());
+    var nativeOk = !!video.canPlayType("application/vnd.apple.mpegurl");
+    var primary = (direct || !mse) ? "native" : "hls";
+    var list = [];
+    urls.forEach(function(u){
+      var variants = [u];
+      if (u.indexOf("http://") === 0 && location.protocol === "https:"){
+        variants = ["https://" + u.slice(7), u]; // https upgrade beats mixed-content block
+      }
+      variants.forEach(function(v){ list.push({url: v, engine: primary}); });
+    });
+    if (!direct && mse){
+      // last resort: the other engine on the best URL
+      list.push({url: list[0].url, engine: "native"});
+    }
+    return {list: list, mse: mse, nativeOk: nativeOk, direct: direct};
+  }
+
+  function playChannel(ch, fromList){
+    state.current = ch;
+    state.currentList = (fromList && fromList.length) ? fromList : state.filtered;
+    var token = ++playToken;
+    autoplayMuted = false;
+    video.muted = false;
+    $("unmuteBtn").hidden = true;
+    $("tapPlay").hidden = true;
+    $("nowName").textContent = ch.name;
+    $("nowGroup").textContent = ch.group || catById(state.cat)[lang];
+    updateFavUI();
+    markActiveCard();
+    showOverlay("loading");
+    $("liveBadge").classList.add("off");
+    $("loadTitle").textContent = ch.name;
+    stopStream();
+    $("playerSticky").scrollIntoView({behavior:"smooth", block:"start"});
+    ensureHls(function(ready){
+      if (token !== playToken) return;
+      var built = buildAttempts(ch, ready);
+      attempts = built.list;
+      playUnsupported = !built.direct && !built.mse && !built.nativeOk;
+      attemptIdx = 0;
+      startAttempt(token);
+    });
+  }
+
+  function nextAttempt(token, serial){
+    if (token !== playToken || serial !== attemptSerial) return;
+    attemptIdx++;
+    destroyHls();
+    if (attemptIdx < attempts.length) startAttempt(token);
+    else failPlayback(finalReason());
+  }
+
+  function startAttempt(token){
+    var att = attempts[attemptIdx];
+    var serial = ++attemptSerial;
+    attemptEngine = att.engine;
+    recoveries = 0;
+    destroyHls();
+    clearWatchdog();
+    showOverlay("loading");
+    $("tapPlay").hidden = true;
+    watchdog = setTimeout(function(){
+      if (token !== playToken || serial !== attemptSerial) return;
+      if (!video.paused && video.readyState >= 3) return; // it is playing
+      nextAttempt(token, serial);
+    }, 16000);
+
+    if (att.engine === "hls" && window.Hls && Hls.isSupported()){
+      hls = new Hls({
+        maxBufferLength: 30,
+        liveSyncDurationCount: 3,
+        capLevelToPlayerSize: true,
+        manifestLoadingMaxRetry: 2,
+        manifestLoadingRetryDelay: 800,
+        manifestLoadingMaxRetryTimeout: 8000,
+        levelLoadingMaxRetry: 3,
+        levelLoadingRetryDelay: 800,
+        fragLoadingMaxRetry: 4,
+        fragLoadingRetryDelay: 800
+      });
+      hls.loadSource(att.url);
+      hls.attachMedia(video);
+      hls.on(Hls.Events.MANIFEST_PARSED, function(){
+        if (token === playToken && serial === attemptSerial) playWithFallback(token);
+      });
+      hls.on(Hls.Events.FRAG_LOADED, function(){
+        if (token === playToken && serial === attemptSerial) clearWatchdog();
+      });
+      hls.on(Hls.Events.ERROR, function(ev, data){
+        if (token !== playToken || serial !== attemptSerial) return;
+        if (!data || !data.fatal) return; // stalls / level switches: keep playing
+        if (data.type === Hls.ErrorTypes.NETWORK_ERROR){
+          var d = String(data.details || "");
+          if (d.indexOf("manifest") !== -1){
+            nextAttempt(token, serial); // dead / blocked / no-CORS manifest
+          } else if (recoveries < 1){
+            recoveries++;
+            try { hls.startLoad(); } catch(e){ nextAttempt(token, serial); }
+          } else {
+            nextAttempt(token, serial);
+          }
+        } else if (data.type === Hls.ErrorTypes.MEDIA_ERROR){
+          if (recoveries < 2){
+            recoveries++;
+            try { hls.recoverMediaError(); } catch(e){ nextAttempt(token, serial); }
+          } else {
+            nextAttempt(token, serial);
+          }
+        } else {
+          nextAttempt(token, serial);
+        }
+      });
+    } else {
+      attemptEngine = "native";
+      video.src = att.url;
+      video.load();
+      playWithFallback(token);
+    }
+  }
+
+  function showTapPlay(){
+    clearWatchdog(); // stream is ready; waiting for the user's tap
+    $("loadOverlay").hidden = true;
+    $("tapPlay").hidden = false;
+  }
+  function playWithFallback(token){
+    var p;
+    try { p = video.play(); } catch(e){ return; }
+    if (p && p.catch) p.catch(function(err){
+      if (token !== playToken) return;
+      if (err && err.name === "NotAllowedError" && !video.muted){
+        // autoplay policy: muted play is allowed, sound via the chip
+        video.muted = true;
+        autoplayMuted = true;
+        var p2;
+        try { p2 = video.play(); } catch(e){ showTapPlay(); return; }
+        if (p2 && p2.catch) p2.catch(function(){
+          if (token === playToken) showTapPlay();
+        });
+      }
+      // AbortError while loading: canplay will offer tap-to-play if paused
+    });
+  }
+
+  function stepChannel(dir){
+    var list = state.currentList.length ? state.currentList : state.filtered;
+    if (!list.length) return;
+    var idx = -1;
+    if (state.current){
+      for (var i = 0; i < list.length; i++){
+        if (list[i].url === state.current.url){ idx = i; break; }
+      }
+    }
+    var next = list[(idx + dir + list.length) % list.length] || list[0];
+    playChannel(next, list);
+  }
+
+  video.addEventListener("playing", function(){
+    clearWatchdog();
+    if (waitingTimer){ clearTimeout(waitingTimer); waitingTimer = null; }
+    showOverlay("none");
+    $("tapPlay").hidden = true;
+    $("liveBadge").classList.remove("off");
+    $("unmuteBtn").hidden = !(autoplayMuted && video.muted);
+  });
+  video.addEventListener("canplay", function(){
+    clearWatchdog();
+    if (waitingTimer){ clearTimeout(waitingTimer); waitingTimer = null; }
+    if (state.current && video.paused && !$("loadOverlay").hidden &&
+        $("errOverlay").hidden){
+      showTapPlay(); // stream is ready but autoplay was refused
+    } else if (!video.paused){
+      $("loadOverlay").hidden = true;
+    }
+  });
+  video.addEventListener("waiting", function(){
+    if (!state.current || !$("errOverlay").hidden || !$("tapPlay").hidden) return;
+    if (waitingTimer) clearTimeout(waitingTimer);
+    waitingTimer = setTimeout(function(){
+      if (state.current && !video.paused && video.readyState < 3 &&
+          $("errOverlay").hidden && $("tapPlay").hidden){
+        $("loadOverlay").hidden = false; // pointer-events:none, controls stay usable
+      }
+    }, 900);
+  });
+  video.addEventListener("error", function(){
+    if (state.current && attemptEngine === "native" && video.getAttribute("src")){
+      nextAttempt(playToken, attemptSerial);
+    }
+  }, true);
+  video.addEventListener("volumechange", function(){
+    if (!video.muted){ autoplayMuted = false; $("unmuteBtn").hidden = true; }
+  });
+
+  $("tapPlay").addEventListener("click", function(){
+    $("tapPlay").hidden = true;
+    video.muted = false;
+    autoplayMuted = false;
+    $("unmuteBtn").hidden = true;
+    var p;
+    try { p = video.play(); } catch(e){ return; }
+    if (p && p.catch) p.catch(function(){
+      video.muted = true;
+      autoplayMuted = true;
+      video.play();
+    });
+  });
+  $("unmuteBtn").addEventListener("click", function(){
+    video.muted = false;
+    autoplayMuted = false;
+    $("unmuteBtn").hidden = true;
+    if (video.paused) video.play();
+  });
+
+  $("retryBtn").addEventListener("click", function(){
+    if (state.current) playChannel(state.current, state.currentList);
+  });
+  $("nextErrBtn").addEventListener("click", function(){ stepChannel(1); });
+  $("prevBtn").addEventListener("click", function(){ stepChannel(-1); });
+  $("nextBtn").addEventListener("click", function(){ stepChannel(1); });
+
+  function updateFavUI(){
+    var btn = $("favNowBtn");
+    btn.disabled = !state.current;
+    btn.classList.toggle("fav-on", isFav(state.current));
+    btn.querySelector("svg").setAttribute("fill", isFav(state.current) ? "currentColor" : "none");
+  }
+  $("favNowBtn").addEventListener("click", function(){
+    if (state.current) toggleFav(state.current);
+  });
+
+  /* ---------- controls ---------- */
+  var searchTimer = null;
+  $("searchInput").addEventListener("input", function(ev){
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(function(){
+      state.query = ev.target.value;
+      applyList();
+    }, 160);
+  });
+
+  $("moreBtn").addEventListener("click", function(){
+    state.shown += BATCH * 2;
+    renderGrid();
+  });
+
+  $("welcomeClose").addEventListener("click", function(){
+    $("welcomeBox").style.display = "none";
+  });
+  $("brandLink").addEventListener("click", function(ev){
+    ev.preventDefault();
+    window.scrollTo({top: 0, behavior: "smooth"});
+  });
+
+  /* ---------- theme & language ---------- */
+  var MOON = '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>';
+  var SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+  $("themeBtn").addEventListener("click", function(){
+    var light = document.body.classList.toggle("light");
+    $("themeIcon").innerHTML = light ? MOON : SUN;
+  });
+
+  function applyLang(){
+    var s = t();
+    document.documentElement.lang = lang;
+    $("langLabel").textContent = lang === "bn" ? "EN" : "বাংলা";
+    $("noticeTag").textContent = s.noticeTag;
+    $("noticeText").textContent = s.notice + "  •  " + s.notice;
+    $("welcomeText").textContent = s.welcome;
+    $("joinLabel").textContent = s.join;
+    $("idleTitle").textContent = s.idleTitle;
+    $("idleText").textContent = s.idleText;
+    $("loadText").textContent = s.loadWait;
+    if (!state.current) $("loadTitle").textContent = s.loading;
+    $("errTitle").textContent = s.errTitle;
+    $("errText").textContent = errTextFor(lastErrReason);
+    $("tapPlayLabel").textContent = s.tapPlay;
+    $("unmuteBtn").textContent = s.unmute;
+    $("retryBtn").textContent = s.retry;
+    $("nextErrBtn").textContent = s.nextCh + " →";
+    $("searchInput").placeholder = s.searchPh;
+    $("popTitle").textContent = s.popTitle;
+    $("popSub").textContent = s.popSub;
+    $("footerNote").textContent = s.footerNote;
+    $("footTgChannel").textContent = s.footTg;
+    $("footOwner").textContent = s.footOwner;
+    if (!state.current){
+      $("nowName").textContent = s.selectCh;
+      $("nowGroup").textContent = s.ready;
+    }
+    renderTabs();
+    if (state.list.length || state.cat === "fav") renderGrid();
+  }
+  $("langBtn").addEventListener("click", function(){
+    lang = lang === "bn" ? "en" : "bn";
+    applyLang();
+  });
+
+  /* ---------- start ---------- */
+  updateFavUI();
+  applyLang();
+  showOverlay("idle");
+  loadCategory("bd");
+  buildPopular();
+})();
+</script>
+</body>
+</html>
